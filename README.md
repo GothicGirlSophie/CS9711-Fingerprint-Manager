@@ -1,27 +1,34 @@
-# CS9711 Fingerprint Manager
+# CS9711 Ubuntu Port – Development Update
 
-A graphical Linux application for managing and diagnosing Chipsailing CS9711 fingerprint sensors.
+## Progress – December 8, 2026
 
-## Features
+A major milestone has been reached in the CS9711 Linux fingerprint driver port.
 
-- Detect fingerprint devices
-- Display driver and fprintd status
-- Fingerprint enrollment management (planned)
-- Device diagnostics (planned)
-- Gothic-inspired graphical interface
+The project now uses Ubuntu's `libfprint 1.95.1+tod1` as its foundation instead of relying on the older upstream fork.
 
-## Requirements
+### Completed
+- Integrated the SIGFM source code into the Ubuntu libfprint source tree.
+- Enabled C++17 support.
+- Integrated OpenCV 4.10.0.
+- Added SIGFM as an internal static library.
+- Preserved Ubuntu's existing NBIS, SDCP and TOD components.
+- Successfully completed the Meson configuration.
+- Located the original CS9711 driver implementation.
+- Confirmed USB device ID `2541:0236`.
 
-- Ubuntu Linux
-- Python 3.13+
-- PySide6
-- fprintd
-- A compatible CS9711 driver
+### Current Development
+The next phase focuses on porting the original CS9711 driver to Ubuntu's newer libfprint API and registering it in the Ubuntu build system.
 
-## Development
+### Remaining Work
+- Port and register the CS9711 driver.
+- Integrate SIGFM fingerprint extraction and matching.
+- Implement persistent fingerprint template serialization.
+- Build and resolve compatibility issues.
+- Test device detection, enrollment and verification on real hardware.
 
-The application is currently under development.
+### Safety
+All development currently takes place in an isolated source and build directory.
 
-## License
+The system-installed libfprint library has not been replaced.
 
-MIT
+**Status:** Meson configuration successful – CS9711 driver integration in progress.
